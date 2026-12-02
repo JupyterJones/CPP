@@ -1,0 +1,72 @@
+# ==============================================================================
+# .gitignore for /home/jack/Desktop/CPP Local AI Studio
+# Keeps the repo clean (~350 KB of source code, templates & docs) and excludes
+# large generated media, compiled binaries, model weights, and private data.
+# ==============================================================================
+
+# 1. Generated output & media directories
+comics/
+novel_images/
+novel_images-old/
+stories/
+static/
+conversations/
+versions/
+
+# 2. All media files (videos, audio, images, PDFs)
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.pdf
+
+# 3. Compiled C++ engines, shared libraries & AppImages
+sd-vulkan/
+bin/
+*.AppImage
+*.so
+*.so.*
+
+# 4. AI model weights & checkpoints
+models/
+*.gguf
+*.safetensors
+*.onnx
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.dat
+
+# 5. Private personal recordings, transcripts, local DBs & run state
+voice_references/
+*_transcript_full.txt
+*Antigravity*
+last_conversation.txt
+speech_environment.db
+record.js
+*_lipsync_data*.json
+how_it_works_subtitles.json
+*.log
+.gemini/
+
+# 6. Python / OS caches & temp files
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.DS_Store
+*~
+*.tmp

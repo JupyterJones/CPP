@@ -1,0 +1,1 @@
+./flux2_gen_v1.sh "i a giant twisted gnarly old tree with sparse, but but very large leaves." -W 512 -H 768 -o novel_images/Twisted_tree.png

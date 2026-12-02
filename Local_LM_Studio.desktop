@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Local LM Studio (Vulkan Qwen3-4B)
+Comment=Launch local Qwen3-4B Chat & Code Studio on AMD Radeon Vega 11 Vulkan
+Exec=/home/jack/Desktop/CPP/lm_studio_v1.sh
+Path=/home/jack/Desktop/CPP
+Icon=utilities-terminal
+Terminal=true
+Categories=Development;Utility;

@@ -1,0 +1,35 @@
+{
+  "_template_notes": "Issue 2 continuation of 'It is a Historic Discovery' (story.json). Run: python3 orchestrator_v5.py --prompt-file Historic_Discovery-issue2.json  (Continuity rules: keep exact character visual descriptions, style preset 'vintage60s', and identical voices map across every issue.)",
+  "prompt": "Immediately after hauling their artifact-filled backpacks out of the hidden Tartarian subterranean tunnel in their dusty pickup truck, Jack and his daughter Jenny spread the impossible ancient storefront relics across Jack's warm wooden workshop table. When Jenny gently cleans an intricate brass-and-crystal sphere from the forgotten apothecary shelf, it hums to life and projects a shimmering golden star-map of a deeper sealed vault beneath the underground street. They invite cautious university historian Dr. Miller to examine the artifacts, and as he stares in awe at the glowing map, strange dark headlights slowly roll up Jack's gravel driveway at dusk.",
+  "title": "Historic Discovery: The Brass Key",
+  "pages": 5,
+  "cover": true,
+  "issue": null,
+  "style": "vintage60s",
+  "characters": "Jack: warm adventurous man in his late 70s with a full gray-white mustache and beard, dusty brown work jacket, sturdy boots, yellow hard hat resting nearby. Jenny: curious determined woman in her 30s with her blond hair tied back, denim overalls, and a red flannel shirt with rolled-up sleeves. Dr. Miller: bespectacled middle-aged male historian in his 40s wearing a tweed blazer, wool tie, and carrying a worn leather satchel.",
+  "setting": "Starts beside Jack's dusty vintage red pickup truck parked outside a cozy timber workshop at golden sunset, then moves inside the warm lamp-lit wooden garage workbench cluttered with maps, magnifying glasses, brass tools, and glowing ancient Tartarian relics.",
+  "page_beats": [
+    "Page 1: Golden sunset outside Jack's rustic wooden workshop. Jack and Jenny lift their heavy dust-covered canvas backpacks out of the bed of their vintage red pickup truck, their yellow hard hats tossed on the tailgate. Carrying the packs inside, they carefully unpack strange forgotten storefront artifacts onto a sturdy oak workbench beneath a hanging brass lamp.",
+    "Page 2: Close-up across the oak workbench. Among old glass vials, delicate clockwork tools, and embossed copper plates sits a palm-sized ornate brass-and-crystal sphere. Jenny brushes cave dust off its gears with a soft rag while Jack leans over with a magnifying glass, spotting tiny unfamiliar symbols etched around the rim.",
+    "Page 3: The moment Jenny turns a tiny brass dial on the sphere, the crystal core hums with warm golden light and projects a hovering holographic blueprint of the hidden underground street — revealing a massive sealed domed vault directly beneath the forgotten storefronts. Jack and Jenny stare in breathless amazement as the golden glow lights up their faces.",
+    "Page 4: Night falls outside the workshop windows. Bespectacled historian Dr. Miller arrives in his tweed blazer, peering skeptically over his glasses until he sees the copper plates and the shimmering golden projection from the brass sphere. His jaw drops, dropping his leather satchel as he realizes the artifacts predate every textbook on earth.",
+    "Page 5: While Jack, Jenny, and Dr. Miller lean excitedly over the glowing map planning their return expedition into the tunnel, Jenny glances toward the frosted workshop window. Outside in the dark, the twin headlights of an unfamiliar black sedan slowly pull up Jack's gravel driveway, casting long dramatic shadows across the workbench."
+  ],
+  "model": "llama3.2:3b",
+  "steps": 4,
+  "seed": -1,
+  "voices": {
+    "narrator": "bm_george",
+    "female": "af_bella",
+    "male": "am_michael",
+    "elder": "am_adam",
+    "alien": "am_fenrir",
+    "alien_fx": true
+  },
+  "video": {
+    "turn_sec": 1.0,
+    "create_facebook_copy": true,
+    "publish_to_phone": true,
+    "publish_mode": "both"
+  }
+}

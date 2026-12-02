@@ -1,0 +1,29 @@
+# Core Python dependencies for the Local Vulkan AI Studio
+# Install inside a virtualenv:
+#   python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
+
+# Web UI & HTTP
+flask>=3.0.0
+requests>=2.31.0
+
+# Image, Video & 2.5D Depth Parallax
+numpy>=1.24.0
+pillow>=10.0.0
+opencv-python>=4.9.0
+scipy>=1.11.0
+onnxruntime>=1.18.0
+
+# Audio & Multi-Voice TTS (Kokoro ONNX)
+kokoro-onnx>=0.4.0
+soundfile>=0.12.1
+librosa>=0.10.1
+pydub>=0.25.1
+
+# Face Landmark Tracking (2D Toon Lip-Sync & Eye Blinking)
+# Requires cmake + build-essential installed via apt before pip install
+dlib>=19.24.0
+
+# --- Optional (uncomment if using Voice Chat / Voice Cloning) ---
+# sounddevice>=0.4.6
+# openai-whisper>=20231117
+# f5-tts

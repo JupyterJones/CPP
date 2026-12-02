@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FLUX.2-klein Studio — Vulkan Local</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171b24;
+    --panel-2: #1e2430;
+    --border: #2a3142;
+    --text: #e6ebf5;
+    --muted: #93a0b8;
+    --accent: #6c8cff;
+    --accent-hover: #829dff;
+    --danger: #ef5350;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.2px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #1f2b47;
+    color: #9bb4ff;
+    border: 1px solid #304578;
+  }
+  .badge.save {
+    background: #143224;
+    color: #6ee7b7;
+    border-color: #21593f;
+  }
+  .status-pill {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--warn);
+    display: inline-block;
+  }
+  .dot.ok { background: var(--ok); }
+  .dot.err { background: var(--danger); }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    max-width: 1500px;
+    width: 100%;
+    margin: 0 auto;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  textarea, input[type="number"], input[type="text"], select {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  textarea:focus, input:focus, select:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 112px;
+    line-height: 1.45;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: #252e42;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .seed-row {
+    display: flex;
+    gap: 6px;
+  }
+  .seed-row input { flex: 1; }
+  .btn-icon {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 11px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .btn-icon:hover { border-color: var(--accent); }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+  }
+  .toggle-row input { width: auto; accent-color: var(--accent); }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-primary {
+    flex: 1;
+    background: var(--accent);
+    color: #0b0e14;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+  }
+  .btn-danger.show { display: inline-block; }
+  .btn-danger:hover { background: rgba(239, 83, 80, 0.14); }
+
+  .ref-box {
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    background: var(--panel-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ref-preview {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  .viewer-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .progress-wrap {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #10141d;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #5a7cff, #7ae0ff);
+    transition: width 0.25s ease;
+  }
+  .canvas-area {
+    flex: 0 0 auto;
+    height: clamp(380px, 58vh, 620px);
+    width: 100%;
+    max-width: 100%;
+    background: #0b0d12;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 12px;
+  }
+  .canvas-area img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.55);
+    display: none;
+  }
+  .placeholder {
+    text-align: center;
+    color: var(--muted);
+    max-width: 390px;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .save-status {
+    font-size: 12px;
+    color: #6ee7b7;
+    background: #12281e;
+    border: 1px solid #21593f;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: none;
+    word-break: break-all;
+  }
+  .save-status.show { display: block; }
+  .save-status.err {
+    color: #fca5a5;
+    background: #2b1416;
+    border-color: #6b2226;
+  }
+  .btn-secondary {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: #fff; }
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .gallery {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 2px 10px;
+    min-height: 98px;
+    scrollbar-width: thin;
+    scrollbar-color: #3a445c #10141d;
+  }
+  .thumb {
+    width: 82px;
+    height: 82px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .thumb.active { border-color: var(--accent); }
+  .hint { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>FLUX.2-klein Studio</span>
+    <span class="badge">Radeon Vega 11 · Vulkan</span>
+    <span class="badge save">Auto-Save → novel_images/</span>
+  </div>
+  <div class="status-pill">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Checking server...</span>
+  </div>
+</header>
+
+<main>
+  <!-- Left Controls -->
+  <section class="card">
+    <div>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" placeholder="Describe your photorealistic scene or cartoon... (Ctrl+Enter to generate)">A candid natural-light photograph of a cozy mountain cabin at golden hour, warm light glowing in the windows, pine trees, crisp autumn air, 35mm film</textarea>
+      <div class="presets">
+        <button class="chip" data-style="photorealistic natural-light 35mm photograph, rich textures, shallow depth of field">+ Photo</button>
+        <button class="chip" data-style="vibrant 2D Saturday-morning cartoon illustration, bold clean ink outlines, bright cel shading">+ 2D Cartoon</button>
+        <button class="chip" data-style="3D animated movie still, expressive stylized character, soft Pixar-style studio lighting">+ 3D Cartoon</button>
+        <button class="chip" data-style="classic comic book illustration, dynamic ink hatching, vivid retro colors">+ Comic</button>
+        <button class="chip" id="clearPromptBtn" style="color:var(--muted);">Clear</button>
+      </div>
+    </div>
+
+    <div>
+      <label for="sizePreset">Image Size</label>
+      <select id="sizePreset">
+        <option value="384x384">384 × 384 — Fast Draft (~35s)</option>
+        <option value="512x512" selected>512 × 512 — Standard (~68s)</option>
+        <option value="512x768">512 × 768 — Portrait</option>
+        <option value="768x512">768 × 512 — Landscape</option>
+        <option value="768x768">768 × 768 — High Detail</option>
+      </select>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <label for="steps">Steps</label>
+        <input id="steps" type="number" min="1" max="30" value="4" />
+      </div>
+      <div>
+        <label for="cfg">CFG</label>
+        <input id="cfg" type="number" min="0.5" max="15" step="0.1" value="1.0" />
+      </div>
+      <div>
+        <label for="batch">Count</label>
+        <input id="batch" type="number" min="1" max="4" value="1" />
+      </div>
+    </div>
+
+    <div>
+      <label for="seed">Seed (-1 = Random)</label>
+      <div class="seed-row">
+        <input id="seed" type="number" value="-1" />
+        <button class="btn-icon" id="randomSeedBtn" title="Set random (-1)">🎲 -1</button>
+        <button class="btn-icon" id="newSeedBtn" title="Pick explicit random seed">New #</button>
+      </div>
+    </div>
+
+    <label class="toggle-row" style="text-transform:none; letter-spacing:0; margin-bottom:0;">
+      <input type="checkbox" id="autoSaveToggle" checked />
+      <span>Auto-save images + <code>metadata-*.json</code> to <b>novel_images/</b></span>
+    </label>
+
+    <div>
+      <label>Reference Image (Optional — FLUX.2 Edit)</label>
+      <div class="ref-box">
+        <img id="refPreview" class="ref-preview" alt="ref" />
+        <div style="flex:1; overflow:hidden;">
+          <input id="refFile" type="file" accept="image/*" style="width:100%; font-size:12px;" />
+          <div class="hint" id="refHint">Leave empty for text-to-image, or pick an image to edit.</div>
+        </div>
+        <button class="btn-icon" id="clearRefBtn" title="Clear reference image">✕</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="genBtn">Generate Image</button>
+      <button class="btn-danger" id="cancelBtn">Cancel</button>
+    </div>
+    <div class="hint">Tip: Keep Steps = 4 and CFG = 1.0 for FLUX.2-klein-4B. Every completed image auto-saves with its matching <code>metadata-*.json</code> in <code>novel_images/</code>.</div>
+  </section>
+
+  <!-- Right Viewer -->
+  <section class="card viewer-wrap">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="stageLabel">Idle — Ready to generate</span>
+        <span id="timerLabel">0.0s</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="canvas-area">
+      <div class="placeholder" id="placeholder">
+        Type a prompt on the left (or click <b>+ Photo</b> / <b>+ 2D Cartoon</b>) and hit <b>Generate Image</b>.<br/><br/>
+        Images auto-save to <b>novel_images/</b> with matching <b>metadata-*.json</b> files.
+      </div>
+      <img id="mainImg" alt="Generated image" />
+    </div>
+
+    <div class="save-status" id="saveStatus"></div>
+
+    <div class="toolbar">
+      <span id="metaInfo">No image yet</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="reusePromptBtn" class="btn-secondary" style="display:none;">↩ Reuse Prompt</button>
+        <a id="downloadBtn" class="btn-secondary" download="flux2_image.png" style="display:none;">⬇ Download PNG</a>
+        <a id="metaLinkBtn" class="btn-secondary" target="_blank" style="display:none;">{ } Metadata</a>
+        <button id="useAsRefBtn" class="btn-secondary" style="display:none;">✎ Edit This Image</button>
+      </div>
+    </div>
+
+    <div class="gallery-header">
+      <span>Saved Gallery (novel_images/)</span>
+      <span id="galleryCount">0 images</span>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const API_BASE = (location.protocol === 'file:') ? 'http://127.0.0.1:1234' : '';
+
+let activeJobId = null;
+let pollTimer = null;
+let clockTimer = null;
+let startTs = 0;
+let refDataUrl = null;
+let currentItem = null;
+const historyItems = [];
+
+async function checkHealth() {
+  try {
+    const r = await fetch(`${API_BASE}/sdcpp/v1/capabilities`);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    $('statusDot').className = 'dot ok';
+    $('statusText').textContent = `Connected · Mode: ${data.current_mode || 'img_gen'}`;
+  } catch (e) {
+    $('statusDot').className = 'dot err';
+    $('statusText').textContent = 'Server unreachable (run flux2_server_v4.sh)';
+  }
+}
+
+async function loadSavedGallery() {
+  try {
+    const r = await fetch(`${API_BASE}/api/gallery`);
+    if (!r.ok) return;
+    const data = await r.json();
+    historyItems.length = 0;
+    (data.items || []).forEach((m) => {
+      historyItems.push({
+        dataUrl: `${API_BASE}${m.image_url}`,
+        filename: m.image_file,
+        metadataFile: m.metadata_file,
+        metadataUrl: `${API_BASE}${m.metadata_url}`,
+        prompt: m.prompt || '',
+        width: m.width || 512,
+        height: m.height || 512,
+        steps: m.steps || 4,
+        seed: m.seed ?? -1,
+        elapsed: m.elapsed_seconds ?? '?',
+      });
+    });
+    renderGallery();
+    if (historyItems.length > 0 && !currentItem) {
+      showImageItem(historyItems[0], 0);
+    }
+  } catch (_) {}
+}
+
+checkHealth();
+loadSavedGallery();
+
+document.querySelectorAll('.chip[data-style]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const cur = $('prompt').value.trim();
+    const style = btn.dataset.style;
+    $('prompt').value = cur ? `${cur}, ${style}` : style;
+    $('prompt').focus();
+  });
+});
+
+$('clearPromptBtn').addEventListener('click', () => {
+  $('prompt').value = '';
+  $('prompt').focus();
+});
+
+$('randomSeedBtn').addEventListener('click', () => { $('seed').value = -1; });
+$('newSeedBtn').addEventListener('click', () => {
+  $('seed').value = Math.floor(Math.random() * 2147483647);
+});
+
+$('refFile').addEventListener('change', (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    refDataUrl = reader.result;
+    $('refPreview').src = refDataUrl;
+    $('refPreview').style.display = 'block';
+    $('refHint').textContent = `Loaded: ${file.name}`;
+  };
+  reader.readAsDataURL(file);
+});
+
+$('clearRefBtn').addEventListener('click', () => {
+  refDataUrl = null;
+  $('refFile').value = '';
+  $('refPreview').style.display = 'none';
+  $('refHint').textContent = 'Leave empty for text-to-image, or pick an image to edit.';
+});
+
+$('useAsRefBtn').addEventListener('click', async () => {
+  const src = $('mainImg').src;
+  if (!src) return;
+  if (src.startsWith('data:')) {
+    refDataUrl = src;
+  } else {
+    const resp = await fetch(src);
+    const blob = await resp.blob();
+    refDataUrl = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
+    });
+  }
+  $('refPreview').src = refDataUrl;
+  $('refPreview').style.display = 'block';
+  $('refHint').textContent = 'Using current output as edit reference';
+});
+
+$('reusePromptBtn').addEventListener('click', () => {
+  if (!currentItem) return;
+  if (currentItem.prompt) $('prompt').value = currentItem.prompt;
+  if (currentItem.seed != null) $('seed').value = currentItem.seed;
+});
+
+function setRunning(running) {
+  $('genBtn').disabled = running;
+  $('cancelBtn').classList.toggle('show', running);
+  if (running) {
+    startTs = Date.now();
+    clockTimer = setInterval(() => {
+      $('timerLabel').textContent = ((Date.now() - startTs) / 1000).toFixed(1) + 's';
+    }, 200);
+  } else {
+    clearInterval(clockTimer);
+    clearTimeout(pollTimer);
+    activeJobId = null;
+  }
+}
+
+function showSaveStatus(text, isErr = false) {
+  const el = $('saveStatus');
+  el.textContent = text;
+  el.className = 'save-status show' + (isErr ? ' err' : '');
+}
+
+function showImageItem(item, idx) {
+  currentItem = item;
+  $('placeholder').style.display = 'none';
+  $('mainImg').src = item.dataUrl;
+  $('mainImg').style.display = 'block';
+  $('downloadBtn').href = item.dataUrl;
+  $('downloadBtn').download = item.filename || 'flux2_image.png';
+  $('downloadBtn').style.display = 'inline-block';
+  $('useAsRefBtn').style.display = 'inline-block';
+  $('reusePromptBtn').style.display = item.prompt ? 'inline-block' : 'none';
+  if (item.metadataUrl) {
+    $('metaLinkBtn').href = item.metadataUrl;
+    $('metaLinkBtn').style.display = 'inline-block';
+  } else {
+    $('metaLinkBtn').style.display = 'none';
+  }
+  $('metaInfo').textContent = `${item.width}×${item.height} · ${item.steps} steps · ${item.elapsed}s · Seed ${item.seed}`;
+
+  if (item.filename && item.metadataFile) {
+    showSaveStatus(`✓ Saved: novel_images/${item.filename}  +  novel_images/${item.metadataFile}`);
+  }
+
+  document.querySelectorAll('.thumb').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+}
+
+function renderGallery() {
+  const g = $('gallery');
+  g.innerHTML = '';
+  $('galleryCount').textContent = `${historyItems.length} image${historyItems.length === 1 ? '' : 's'}`;
+  historyItems.forEach((item, idx) => {
+    const img = document.createElement('img');
+    img.src = item.dataUrl;
+    img.className = 'thumb';
+    img.title = `${item.filename || ''}\n${item.prompt || ''}`;
+    img.addEventListener('click', () => showImageItem(item, idx));
+    g.appendChild(img);
+  });
+}
+
+async function autoSaveImage(b64, fmt, meta, batchIdx, elapsed, jobId) {
+  const r = await fetch(`${API_BASE}/api/save`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      b64_json: b64,
+      output_format: fmt,
+      prompt: meta.prompt,
+      width: meta.width,
+      height: meta.height,
+      steps: meta.steps,
+      cfg_scale: meta.cfg,
+      seed: meta.seed,
+      batch_count: meta.batch_count,
+      batch_index: batchIdx,
+      has_reference_image: meta.hasRef,
+      elapsed_seconds: parseFloat(elapsed),
+      job_id: jobId,
+    }),
+  });
+  const data = await r.json();
+  if (!r.ok || !data.ok) throw new Error(data.error || ('Save HTTP ' + r.status));
+  return data.saved;
+}
+
+async function pollJob(pollUrl, meta) {
+  try {
+    const fullPollUrl = pollUrl.startsWith('http') ? pollUrl : `${API_BASE}${pollUrl}`;
+    const r = await fetch(fullPollUrl);
+    if (!r.ok) throw new Error('Poll HTTP ' + r.status);
+    const job = await r.json();
+
+    const p = job.progress || {};
+    const stage = p.stage || job.status || 'working';
+    let pct = 10;
+    let label = `Stage: ${stage}`;
+
+    if (stage === 'queued' || stage === 'waiting') {
+      pct = 5;
+      label = 'Queued...';
+    } else if (stage === 'preparing' || stage === 'conditioning') {
+      pct = 18;
+      label = 'Encoding prompt (Qwen3-4B)...';
+    } else if (stage === 'sampling') {
+      if (p.total && p.completed != null) {
+        pct = 20 + Math.round((p.completed / p.total) * 65);
+        label = `Sampling step ${p.completed} / ${p.total} (Radeon Vega 11)...`;
+      } else {
+        pct = 35;
+        label = 'Sampling (Radeon Vega 11)...';
+      }
+    } else if (stage === 'vae_decode' || stage === 'encoding') {
+      pct = 90;
+      label = 'Decoding image (VAE)...';
+    }
+
+    $('progressFill').style.width = pct + '%';
+    $('stageLabel').textContent = label;
+
+    if (job.status === 'completed') {
+      const elapsed = (job.started && job.completed)
+        ? ((job.completed - job.started) / 1000).toFixed(1)
+        : ((Date.now() - startTs) / 1000).toFixed(1);
+      $('progressFill').style.width = '100%';
+      $('stageLabel').textContent = `Completed in ${elapsed}s`;
+      $('timerLabel').textContent = `${elapsed}s`;
+
+      const images = job.result?.images || [];
+      const fmt = job.result?.output_format || 'png';
+      const doAutoSave = $('autoSaveToggle').checked;
+      const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+
+      for (let i = 0; i < images.length; i++) {
+        const im = images[i];
+        const dataUrl = `data:image/${fmt};base64,${im.b64_json}`;
+        const item = {
+          dataUrl,
+          filename: `flux2_${ts}_${i}.${fmt}`,
+          metadataFile: null,
+          metadataUrl: null,
+          prompt: meta.prompt,
+          width: meta.width,
+          height: meta.height,
+          steps: meta.steps,
+          seed: meta.seed,
+          elapsed,
+        };
+        if (doAutoSave) {
+          try {
+            const saved = await autoSaveImage(im.b64_json, fmt, meta, i, elapsed, job.id);
+            item.filename = saved.image_file;
+            item.metadataFile = saved.metadata_file;
+            item.metadataUrl = `${API_BASE}${saved.metadata_url}`;
+            item.dataUrl = `${API_BASE}${saved.image_url}`;
+          } catch (saveErr) {
+            showSaveStatus(`Auto-save failed: ${saveErr.message}`, true);
+          }
+        }
+        historyItems.unshift(item);
+      }
+      renderGallery();
+      if (historyItems.length > 0) showImageItem(historyItems[0], 0);
+      setRunning(false);
+      return;
+    }
+
+    if (job.status === 'failed' || job.status === 'cancelled') {
+      const msg = job.error?.message || job.status;
+      $('stageLabel').textContent = `Stopped: ${msg}`;
+      $('progressFill').style.width = '0%';
+      setRunning(false);
+      return;
+    }
+
+    pollTimer = setTimeout(() => pollJob(pollUrl, meta), 750);
+  } catch (err) {
+    $('stageLabel').textContent = `Error: ${err.message}`;
+    setRunning(false);
+  }
+}
+
+async function generate() {
+  const prompt = $('prompt').value.trim();
+  if (!prompt) {
+    $('stageLabel').textContent = 'Please enter a prompt first.';
+    return;
+  }
+
+  const [width, height] = $('sizePreset').value.split('x').map(Number);
+  const steps = Math.max(1, parseInt($('steps').value, 10) || 4);
+  const cfg = parseFloat($('cfg').value) || 1.0;
+  const batch_count = Math.max(1, Math.min(4, parseInt($('batch').value, 10) || 1));
+  let seed = parseInt($('seed').value, 10);
+  if (Number.isNaN(seed)) seed = -1;
+  // Pick an explicit concrete seed when -1 so metadata-*.json always records the exact reproducible seed!
+  const effectiveSeed = (seed < 0) ? Math.floor(Math.random() * 2147483647) : seed;
+
+  const payload = {
+    prompt,
+    width,
+    height,
+    seed: effectiveSeed,
+    batch_count,
+    preview: 'none',
+    output_format: 'png',
+    sample_params: {
+      sample_steps: steps,
+      guidance: { txt_cfg: cfg }
+    }
+  };
+  if (refDataUrl) {
+    payload.ref_images = [refDataUrl];
+  }
+
+  setRunning(true);
+  $('progressFill').style.width = '5%';
+  $('stageLabel').textContent = 'Submitting job...';
+
+  try {
+    const r = await fetch(`${API_BASE}/sdcpp/v1/img_gen`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      throw new Error(data.error?.message || data.error || ('HTTP ' + r.status));
+    }
+    activeJobId = data.id;
+    const pollUrl = data.poll_url || `/sdcpp/v1/jobs/${data.id}`;
+    pollJob(pollUrl, {
+      prompt,
+      width,
+      height,
+      steps,
+      cfg,
+      seed: effectiveSeed,
+      batch_count,
+      hasRef: Boolean(refDataUrl),
+    });
+  } catch (err) {
+    $('stageLabel').textContent = `Submit error: ${err.message}`;
+    $('progressFill').style.width = '0%';
+    setRunning(false);
+  }
+}
+
+$('genBtn').addEventListener('click', generate);
+$('prompt').addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !$('genBtn').disabled) {
+    generate();
+  }
+});
+
+$('cancelBtn').addEventListener('click', async () => {
+  if (!activeJobId) return;
+  $('stageLabel').textContent = 'Cancelling...';
+  try {
+    await fetch(`${API_BASE}/sdcpp/v1/jobs/${activeJobId}/cancel`, { method: 'POST' });
+  } catch (_) {}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+# ==============================================================================
+# FUTURE PLANS & ROADMAP: ENHANCING THE SPEECH ENVIRONMENT
+# Architecture, Performance, Voice Fidelity, and Memory Systems
+# ==============================================================================
+
+This roadmap outlines strategic enhancements to transition our local voice 
+pipeline from a prototype script into a fully autonomous, low-latency, 
+broadcast-quality speech environment.
+
+------------------------------------------------------------------------------
+1. HARDWARE & COMPUTE ACCELERATION (AMD VEGA + CPU OPTIMIZATION)
+------------------------------------------------------------------------------
+* Vulkan Backend Integration:
+  - Enable full Vulkan offloading across llama.cpp (`GGML_VULKAN=1`) and 
+    Whisper (`whisper.cpp` Vulkan shaders).
+  - Offload attention matrix operations to the AMD Radeon Vega 11 GPU, freeing 
+    up CPU cores exclusively for audio synthesis and token streaming.
+* ONNX Quantization for Flow-Matching:
+  - Export the F5-TTS transformer backbone to INT8/FP16 ONNX runtime format.
+  - Using ONNX Runtime with OpenVINO or Vulkan execution providers will reduce 
+    diffusion inference time from ~4 minutes per paragraph down to ~15-20 seconds.
+* Memory Mapping (mmap) Standard:
+  - Migrate all local models to direct mmap GGUF files to eliminate the 15-30s 
+    drive-load latency experienced when loading without mmap on external drives.
+
+------------------------------------------------------------------------------
+2. CADENCE, PACING & SPEED DYNAMICS
+------------------------------------------------------------------------------
+* Granular Speed Modulation:
+  - Expose interactive speed multipliers (`--speed 1.05` to `1.20`) with WSOLA 
+    (Waveform Similarity Overlap-Add) pitch preservation.
+  - Implement dynamic pacing: slower cadence (0.95x) for technical exposition 
+    and reflective storytelling; snappier pacing (1.10x) for casual chat.
+* Smart Silence Trimming & Punctuation Buffers:
+  - Replace static silence gaps (750ms) with context-aware micro-pauses:
+    * Comma: 150ms
+    * Period / Question mark: 350ms
+    * Paragraph break: 500ms
+  - Strip trailing and leading phoneme padding to make speech delivery crisp 
+    and punchy.
+
+------------------------------------------------------------------------------
+3. ZERO-LATENCY STREAMING & TRUE DUPLEX INTERACTION
+------------------------------------------------------------------------------
+* Streaming Sentence Chunking (Immediate Playback):
+  - In our current v4 pipeline, the model streams tokens to the terminal, but 
+    synthesizes speech after the response finishes.
+  - Upgrade to Sentence-Level Streaming: as soon as the LLM emits a punctuation 
+    mark (`.`, `!`, `?`, `\n`), immediately send that sentence to the TTS queue.
+  - Perceived response latency drops from 5-10 seconds down to < 500 milliseconds.
+* Full-Duplex "Barge-In" Interruption:
+  - Keep a low-priority background microphone listener active during TTS playback.
+  - If Jack speaks while the AI is talking, immediately fade out playback, cancel 
+    the active LLM generation, and switch to recording Jack's new command.
+
+------------------------------------------------------------------------------
+4. HYBRID VOICE CLONING: INSTANT TIMBRE TRANSFER
+------------------------------------------------------------------------------
+* Two-Stage Fast Voice Cloning (Kokoro + RVC v2):
+  - Instead of slow 32-step diffusion for everyday chat, implement a two-stage 
+    hybrid pipeline:
+    1. Kokoro generates natural timing, cadence, and phonemes in 0.2s.
+    2. A lightweight RVC (Retrieval-based Voice Conversion) or Tone-Color model 
+       converts the vocal timbre to Jack's voice in 0.4s.
+    3. Result: Jack's exact voice clone speaking in under 1 second of total latency.
+* Multi-Sample Calibration:
+  - Collect 3 distinct voice reference samples from Jack:
+    1. Conversational / Casual (for standard voice chat)
+    2. Dramatic / Narrative (for storytelling and podcasts)
+    3. Technical / Concise (for coding instructions)
+
+------------------------------------------------------------------------------
+5. SEARCHABLE DATABASE & PERSISTENT MEMORY ARCHITECTURE
+------------------------------------------------------------------------------
+* Unified SQLite FTS5 Database (`speech_environment.db`):
+  - Catalog every spoken turn, transcription, generated MP3, and technical note.
+  - Enable BM25 full-text search across all previous dialogues and code notes.
+* Semantic Vector Retrieval (RAG):
+  - Store sentence embeddings using `nomic-embed-text` (already present in Ollama).
+  - When Jack mentions a topic discussed days ago, the system queries the 
+    database and injects relevant context into the LLM system prompt.
+
+------------------------------------------------------------------------------
+6. HANDS-FREE ACTIVATION (WAKE WORD DETECTION)
+------------------------------------------------------------------------------
+* Local Wake Word Engine:
+  - Integrate OpenWakeWord with custom acoustic models trained on "Hey Esperanza" 
+    and "Hey Jack".
+  - Operates continuously in the background using less than 1% of a single CPU core.
+  - Eliminates the need to press Enter in terminal—speak naturally to activate.
