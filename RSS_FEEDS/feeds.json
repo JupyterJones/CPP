@@ -1,0 +1,51 @@
+[
+  {
+    "id": "thehackernews",
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/feeds/posts/default",
+    "category": "cybersecurity",
+    "enabled": true
+  },
+  {
+    "id": "bleepingcomputer",
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/feed/",
+    "category": "outages",
+    "enabled": true
+  },
+  {
+    "id": "krebs",
+    "name": "Krebs on Security",
+    "url": "https://krebsonsecurity.com/feed/",
+    "category": "cybersecurity",
+    "enabled": true
+  },
+  {
+    "id": "darkreading",
+    "name": "Dark Reading",
+    "url": "https://www.darkreading.com/rss.xml",
+    "category": "cybersecurity",
+    "enabled": true
+  },
+  {
+    "id": "schneier",
+    "name": "Schneier on Security",
+    "url": "https://www.schneier.com/feed/atom/",
+    "category": "ai-security",
+    "enabled": true
+  },
+  {
+    "id": "arstechnica",
+    "name": "Ars Technica Tech & AI",
+    "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+    "category": "ai-tech",
+    "enabled": true
+  },
+  {
+    "id": "hackernews_yc",
+    "name": "Hacker News (YC)",
+    "url": "https://news.ycombinator.com/rss",
+    "category": "ai-tech",
+    "enabled": true
+  }
+]

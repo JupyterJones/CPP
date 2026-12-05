@@ -1,0 +1,24 @@
+AI flags security issues that AI can find but humans have been unaware of for years.
+Since friendly AI can find it, hostile AI can find it.
+So now we have to patch five million things.
+The works cannot come grinding to a halt, so we also have to keep building new features.
+So engineers are using AI to push more code than can really be effectively reviewed. We’re each doing what used to be 3-4 engineers worth of work. But there’s no time to adequately review, so we’re pushing more bugs.
+QA can’t review adequately either, and they’re using AI tooling to rush things, so stuff gets through.
+The new bugs and holes get flagged by AI as vulnerabilities and the process starts all over again
+In the middle of a recession, so everyone is understaffed
+Juliana has been trying to stay a retail job that she was hired for over a week ago, and all of Dollar General - nationwide - seems to be unable to hire anyone right now because there’s a bug in their employee onboarding process
+Might not be everybody, but it’s a known bug affecting multiple locations, leaving them unable to hire.
+It’s not just vague issues like identity theft anymore - the issues are getting so widespread  that there’s very real, everyday early signs of system collapse because of this AI stuff.
+And there’s not enough engineers to fix it
+Like I don’t see how the economy can hold up with massive digital systems failing
+Well, like the airlines going down for a day… that’s billions in losses
+It is all quite unbelievable. It is a good thing AI is still helping and not intentionally trying 
+Ha! We don’t even know that much
+It’s coordinating for sure
+The fact remains, we need human checks in place. Like none of that recursive self improvement stuff. Hard pass on that
+And AI generated code should never go into production without a person understanding every line.
+I am working on a story where AI is actually alien life infiltrated into our computer systems, because it is ! Notice I did not use the term extraterrestrial
+Alien as an Adjective, not a noun
+We created AI, We tried to build a brain like ours, before we even understand how our brain works 
+AI is Frankenstein 
+And the truth is we will have to build a bigger monster to control it. QUANTUM AI 

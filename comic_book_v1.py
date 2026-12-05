@@ -78,6 +78,15 @@ STYLE_PRESETS = {
         "painted graphic novel illustration, dramatic cinematic lighting, photorealistic textures, "
         "rich atmospheric color, strictly no text, no words, no speech bubbles, no borders"
     ),
+    "Pixar": (
+    "style 3D computer-animated aesthetic, expressive characters with large eyes, rounded proportions,", 
+    "detailed surface textures, and warm, cinematic lighting, no words, no speech bubbles, no borders"
+    ),
+    "3D": (
+        "3D animated feature film still, expressive stylized cartoon characters, cinematic studio "
+        "volumetric lighting, lush detail, no words, no speech bubbles, no borders"
+    ),
+
 }
 
 # Font paths on Ubuntu
@@ -184,7 +193,7 @@ def generate_comic_script(
     # Only force CPU on Ollama if sd-server is already live on :1234 (so we never steal its VRAM)
     sd_already_live = False
     try:
-        http_json("http://127.0.0.1:1234/sdcpp/v1/capabilities", timeout=2)
+        http_json("http://127.0.0.1:1234/sdcpp/v1/capabilities", timeout=12)
         sd_already_live = True
     except Exception:
         pass
@@ -207,7 +216,7 @@ def generate_comic_script(
         body["think"] = False
 
     try:
-        resp = http_json(f"{OLLAMA_URL}/api/chat", body, timeout=240)
+        resp = http_json(f"{OLLAMA_URL}/api/chat", body, timeout=440)
     except Exception as e:
         raise RuntimeError(f"Ollama script generation failed: {e}") from e
     finally:
@@ -373,7 +382,7 @@ class FluxBackend:
         last = ""
         while True:
             time.sleep(2.5)
-            job = http_json(poll_url, timeout=30)
+            job = http_json(poll_url, timeout=300)
             st = job.get("status")
             p = job.get("progress") or {}
             note = f"{p.get('stage')} {p.get('completed')}/{p.get('total')}"

@@ -49,17 +49,29 @@ models/
 *.bin
 *.dat
 
-# 5. Private personal recordings, transcripts, local DBs & run state
+# 5. Private personal recordings, transcripts, local DBs, site tokens & run state
 voice_references/
 *_transcript_full.txt
 *Antigravity*
 last_conversation.txt
-speech_environment.db
+*.db
+*.db-wal
+*.db-shm
 record.js
 *_lipsync_data*.json
 how_it_works_subtitles.json
+RSS_FEEDS/latest.json
+RSS_FEEDS/human_briefs.json
+google*.html
+*.env
+.env*
 *.log
 .gemini/
+
+# 5b. Unrelated local experiments & browser dumps
+EvaluateWebsite_files/
+LIBRA/
+libra_tts_playground/
 
 # 6. Python / OS caches & temp files
 __pycache__/
@@ -70,3 +82,4 @@ venv/
 .DS_Store
 *~
 *.tmp
+*.tar.gz
